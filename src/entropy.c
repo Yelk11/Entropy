@@ -3,15 +3,13 @@
 
 #define MAX_CHAR 256
 
-int entropy(long long occurance[], long size)
+double entropy(long long *occurance, long size)
 {
-    int entropy = 0;
-    for(int i = 0; i < MAX_CHAR; i++)
-    {
-        if(occurance[i] > 0)
-        {
-            int p = occurance[i] / size;
-            entropy -= p * (log(p) / log(2.0));
+    double entropy = 0.0;
+    for (int i = 0; i < 256; i++) {
+        if (occurance[i] > 0) {
+            double probability = (double)occurance[i] / size;
+            entropy -= probability * (log(probability) / log(2.0)); // log2 conversion
         }
     }
     return entropy;

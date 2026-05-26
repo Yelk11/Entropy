@@ -2,6 +2,6 @@
 #define ENTROPY_H
 #include <stdlib.h>
 
-int entropy(long long occurance[], long size);
+double entropy(long long *occurance, long size);
 
 #endif

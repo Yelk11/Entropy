@@ -7,15 +7,23 @@ void tearDown(void) { /* Optional: Run after each test */ }
 
 void test_entropy_empty(void)
 {
-    unsigned char* data = (unsigned char*)"";
+    long long data[0] = {};
     int actual = entropy(data, 0);
     TEST_ASSERT_EQUAL_UINT(0, actual);
 }
 
 void test_entropy_text(void)
 {
-    unsigned char* data = (unsigned char*)"Hello, this is dummy data!";
-    int actual = entropy(data, 28);
+    long long data[0] = {};
+    data[108] = 3;
+    data[111] = 2;
+    data[100] = 1;
+    data[101] = 1;
+    data[104] = 1;
+    data[114] = 1;
+    data[119] = 1;
+    data[32] = 1;
+    int actual = entropy(data, 11);
     TEST_ASSERT_EQUAL_UINT(4, actual);
 }
 
