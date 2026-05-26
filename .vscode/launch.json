@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug App",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/app",
+            "args": ["test.txt"],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "sourceMap": {},
+            "preLaunchTask": "build"
+        },
+        {
+            "name": "Debug Tests",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/test_runner",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "sourceMap": {},
+            "preLaunchTask": "build tests"
+        }
+    ]
+}

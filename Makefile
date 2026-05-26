@@ -5,7 +5,7 @@
 
 # Compiler and Flags
 CC       = gcc
-CFLAGS   = -Wall -Wextra -Iinclude -Isrc
+CFLAGS   = -Wall -Wextra -g -O0 -Iinclude -Isrc
 TEST_INC = -Ilib/src
 
 # Directories
